@@ -1,0 +1,4 @@
+{
+  "_comment": "Arquivo de referência — as configurações reais ficam no IndexedDB (tabela settings), editáveis em Configurações > Worker Cloudflare. Este JSON serve como exemplo/seed para novas instalações.",
+  "worker_url": "https://g2-ml-proxy.patrickdyck20.workers.dev"
+}

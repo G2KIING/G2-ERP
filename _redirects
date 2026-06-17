@@ -1,0 +1,17 @@
+# ═══════════════════════════════════════════════════════════
+# _redirects — Cloudflare Pages.
+#
+# O app é uma página única (index.html) que gerencia a navegação
+# internamente via JS (js/ui/navigation.js). Qualquer rota não
+# encontrada cai no index.html (status 200, não 404), evitando
+# erro caso alguém acesse uma URL direta como /dashboard.
+#
+# Arquivos reais (css, js, assets, data) continuam servidos
+# normalmente — o catch-all só vale para o que não existir.
+# ═══════════════════════════════════════════════════════════
+
+# Arquivo real, sempre servido como está (página de retorno do
+# OAuth do Mercado Livre) — explícito para nunca cair no catch-all.
+/oauth-callback.html  /oauth-callback.html  200
+
+/*    /index.html   200

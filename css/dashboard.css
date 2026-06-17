@@ -1,0 +1,22 @@
+/* ═══════════════════════════════════════════════════════════
+   DASHBOARD.CSS — cards de KPI e gráficos do Módulo 1.
+   ═══════════════════════════════════════════════════════════ */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+@media (max-width: 760px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+.kpi-card {
+  background: var(--s1); border: 1px solid var(--bd); border-radius: var(--rad);
+  padding: 14px; display: flex; align-items: center; gap: 12px;
+}
+.kpi-icon { font-size: 22px; flex-shrink: 0; }
+.kpi-value { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.1; }
+.kpi-label { font-size: 10px; color: var(--mu); text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; }
+
+.chart-empty { font-size: 12px; color: var(--mu); padding: 24px 0; text-align: center; }

@@ -1,0 +1,331 @@
+/* ═══════════════════════════════════════════════════════════
+   INVENTORY.CSS — tela unificada "Estoque" (Módulos 2 + 3,
+   estilo Bling): barra de filtros, célula de quantidade, miniatura
+   de foto, grid de fotos no modal, e estoque virtual multiloja.
+   A maior parte do visual usa .card, .data-table e .badge de
+   main.css.
+   ═══════════════════════════════════════════════════════════ */
+
+#page-products .data-table td:last-child,
+#page-movements .data-table td:last-child {
+  white-space: nowrap;
+}
+
+/* ── BARRA DE FERRAMENTAS (botões "Filtrar" e "Ações") ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.toolbar-btn, .toolbar-btn-primary {
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.toolbar-badge {
+  background: var(--or); color: #fff; border-radius: 10px;
+  font-size: 10px; font-weight: 700; padding: 1px 6px; line-height: 1.4;
+}
+.toolbar-count {
+  margin-left: auto;
+  font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--mu);
+}
+
+/* ── CAMPOS DE FILTRO (reaproveitados dentro da gaveta "Filtrar") ── */
+.flt-search {
+  width: 100%;
+  background: var(--s2); border: 1px solid var(--bd); border-radius: 7px;
+  color: var(--tx); font-family: 'Inter', sans-serif; font-size: 13px; padding: 8px 11px;
+  outline: none;
+}
+.flt-search:focus { border-color: var(--or); }
+.flt-check {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--mu); white-space: nowrap; cursor: pointer;
+}
+
+/* ── CÉLULA DE QUANTIDADE (+/-) ── */
+.qty-cell { display: flex; align-items: center; gap: 4px; }
+.qty-cell span { min-width: 16px; text-align: center; font-weight: 600; }
+.qty-btn { padding: 2px 6px; line-height: 1; font-size: 11px; }
+
+/* ── TABELA DA TELA ESTOQUE: compacta, sem rolagem desnecessária ── */
+.table-scroll {
+  overflow-x: auto;
+}
+.table-scroll .data-table {
+  width: 100%;
+  table-layout: auto;
+}
+.table-scroll .data-table th,
+.table-scroll .data-table td {
+  padding: 8px 6px;
+  white-space: nowrap;
+}
+.table-scroll .data-table td:nth-child(4) {
+  /* coluna "Nome": única que pode quebrar linha, as demais ficam compactas */
+  white-space: normal;
+  min-width: 110px;
+}
+.table-scroll .data-table th:last-child,
+.table-scroll .data-table td:last-child {
+  text-align: right;
+  width: 32px;
+  padding-right: 4px;
+}
+.table-scroll .data-table th:first-child,
+.table-scroll .data-table td:first-child {
+  width: 24px;
+  padding-right: 0;
+}
+
+/* ── INDICADOR DE ESTOQUE (substitui o badge Ativo/Inativo) ──
+   0 unidades = vermelho · 1 unidade = laranja · 2+ = verde       */
+.stock-dot {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+.stock-dot-red    { background: var(--red); }
+.stock-dot-orange { background: var(--amber); }
+.stock-dot-green  { background: var(--green); }
+
+/* ── MENU DE AÇÕES "⋮" (canto direito da linha, estilo Bling) ──
+   O botão fica na célula; o painel é um elemento único, flutuante
+   (position: fixed, anexado ao <body>), posicionado via JS em
+   js/ui/row-menu.js — assim nunca é cortado pelo overflow-x da
+   tabela nem gera barras de rolagem extras.                       */
+.row-menu-btn {
+  font-weight: 700; font-size: 14px; line-height: 1; padding: 4px 9px;
+  display: flex; align-items: center; justify-content: center;
+}
+.row-menu-float {
+  display: none;
+  position: fixed; z-index: 1200;
+  background: var(--s2); border: 1px solid var(--bd); border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.55);
+  min-width: 170px; overflow: hidden; flex-direction: column;
+  padding: 4px 0;
+}
+.row-menu-item {
+  display: flex; align-items: center; gap: 10px;
+  background: none; border: none; color: var(--tx); text-align: left;
+  font-family: 'Inter', sans-serif; font-size: 13px; padding: 10px 14px;
+  cursor: pointer; width: 100%; white-space: nowrap; transition: background .12s;
+}
+.row-menu-item:hover { background: var(--s3); }
+.row-menu-item-icon { display: flex; align-items: center; color: var(--mu); flex-shrink: 0; }
+.row-menu-danger { color: var(--red) !important; }
+.row-menu-danger .row-menu-item-icon { color: var(--red) !important; }
+.row-menu-sep { height: 1px; background: var(--bd); margin: 4px 0; }
+
+/* ── COLUNAS CONFIGURÁVEIS (modal "Colunas") ── */
+.columns-list { display: flex; flex-direction: column; }
+.columns-list .flt-check input[type="checkbox"]:disabled { opacity: .4; }
+
+/* ── MINIATURA DE FOTO NA TABELA ── */
+.row-thumb {
+  width: 42px; height: 42px; border-radius: 6px; object-fit: cover;
+  border: 1px solid var(--bd); display: block;
+}
+.row-thumb-empty {
+  width: 42px; height: 42px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--s2); color: var(--mu); font-size: 11px;
+}
+
+/* ── CARD FULL WIDTH ── */
+.card-full { max-width: 100%; }
+
+/* Estoque tem tabela larga — libera a largura da página inteira */
+#page-products.body { max-width: 100%; }
+
+/* ── PAGINAÇÃO ── */
+.pagination {
+  display: flex; align-items: center; justify-content: center;
+  gap: 4px; padding: 14px 0 4px;
+}
+.page-btn {
+  min-width: 32px; height: 32px; padding: 0 8px;
+  background: var(--s2); border: 1px solid var(--bd); border-radius: 6px;
+  color: var(--tx); font-family: 'Inter', sans-serif; font-size: 13px;
+  cursor: pointer; transition: background .15s;
+}
+.page-btn:hover:not(:disabled) { background: var(--s3); }
+.page-btn.active { background: var(--or); border-color: var(--or); color: #fff; font-weight: 700; }
+.page-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+/* ── GRID DE FOTOS NO MODAL DE PRODUTO ── */
+.photo-grid {
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.photo-cell {
+  width: 72px; height: 72px; border-radius: 8px; overflow: hidden; position: relative;
+  border: 1px solid var(--bd); flex-shrink: 0;
+}
+.photo-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-rm {
+  position: absolute; top: 2px; right: 2px; width: 18px; height: 18px;
+  background: rgba(0,0,0,.75); color: #fff; border: none; border-radius: 50%;
+  cursor: pointer; font-size: 12px; line-height: 1; display: flex; align-items: center; justify-content: center;
+}
+.photo-add {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--s2); border: 1.5px dashed var(--bd); border-radius: 8px;
+  font-size: 24px; color: var(--mu); cursor: pointer;
+}
+.photo-add:hover { border-color: var(--or); color: var(--or); }
+
+/* ── ESTOQUE VIRTUAL POR LOJA (multiloja) ── */
+.store-stock-list { display: flex; flex-direction: column; gap: 8px; }
+.store-stock-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--s2); border: 1px solid var(--bd); border-radius: 7px; padding: 8px 11px;
+  font-size: 12px;
+}
+.store-stock-row input {
+  width: 90px; background: var(--s3); border: 1px solid var(--bd); border-radius: 6px;
+  color: var(--tx); font-family: 'Inter', sans-serif; font-size: 12px; padding: 5px 8px; outline: none;
+}
+.store-stock-row input:focus { border-color: var(--or); }
+
+/* ── MODAL VINCULAR AO ML (ad-link) ── */
+.al-lista { display: flex; flex-direction: column; gap: 8px; }
+.al-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--s2); border: 1px solid var(--bd); border-radius: 8px; padding: 10px;
+}
+.al-thumb {
+  width: 48px; height: 48px; border-radius: 6px; object-fit: cover;
+  border: 1px solid var(--bd); flex-shrink: 0;
+}
+.al-thumb-empty {
+  width: 48px; height: 48px; border-radius: 6px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--s3); color: var(--mu); font-size: 11px;
+}
+.al-info { flex: 1; min-width: 0; }
+.al-titulo { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.al-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; font-size: 11px; color: var(--mu); }
+
+/* ── COLUNAS VISÍVEIS (toggles estilo Bling) ── */
+.cols-sub { font-size: 12px; color: var(--mu); margin-bottom: 14px; line-height: 1.5; }
+.col-divider { height: 1px; background: var(--bd); margin: 4px 0 8px; }
+.cols-list { display: flex; flex-direction: column; }
+.col-toggle {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 4px; cursor: pointer; border-left: 2px solid transparent;
+}
+.col-toggle:hover { border-left-color: var(--green); }
+.col-toggle-all { padding: 11px 4px; }
+.col-toggle-label { font-size: 14px; color: var(--tx); }
+
+/* switch on/off */
+.switch { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch-slider {
+  position: absolute; inset: 0; cursor: pointer;
+  background: var(--s3); border: 1px solid var(--bd); border-radius: 24px;
+  transition: background .2s;
+}
+.switch-slider::before {
+  content: ''; position: absolute; height: 18px; width: 18px; left: 2px; top: 2px;
+  background: #fff; border-radius: 50%; transition: transform .2s;
+}
+.switch input:checked + .switch-slider { background: var(--green); border-color: var(--green); }
+.switch input:checked + .switch-slider::before { transform: translateX(18px); }
+.switch input:disabled + .switch-slider { opacity: .5; cursor: not-allowed; }
+
+/* ── BUSCA E RELOAD NA TOOLBAR ── */
+.toolbar-search {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--s2); border: 1px solid var(--bd); border-radius: 8px;
+  padding: 0 10px; flex: 1; min-width: 180px; max-width: 380px;
+  color: var(--mu);
+}
+.toolbar-search input {
+  flex: 1; background: none; border: none; outline: none;
+  color: var(--tx); font-family: 'Inter', sans-serif; font-size: 13px;
+  padding: 9px 0;
+}
+.toolbar-search-clear {
+  background: none; border: none; color: var(--mu); cursor: pointer;
+  font-size: 18px; line-height: 1; padding: 0 2px;
+}
+.toolbar-search-clear:hover { color: var(--tx); }
+#btnReload svg { transition: transform .15s; }
+#btnReload.spinning svg { animation: reloadSpin .6s ease; }
+@keyframes reloadSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+/* ── IMPORTAR POR NF-e ── */
+.nfe-drop {
+  border: 2px dashed var(--bd); border-radius: 10px;
+  padding: 28px 16px; text-align: center; cursor: pointer;
+  color: var(--mu); transition: border-color .15s, background .15s;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.nfe-drop:hover, .nfe-drop.dragover { border-color: var(--or); background: var(--s2); color: var(--tx); }
+.nfe-drop-text { font-size: 13px; line-height: 1.5; }
+.nfe-drop-text span { font-size: 11px; color: var(--mu); }
+.nfe-resumo {
+  display: flex; gap: 20px; flex-wrap: wrap;
+  background: var(--s2); border-radius: 8px; padding: 12px 14px; margin: 14px 0;
+}
+.nfe-resumo > div { display: flex; flex-direction: column; }
+.nfe-resumo .sub { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; }
+.nfe-resumo b { font-size: 14px; }
+.nfe-tabela-wrap { max-height: 280px; overflow-y: auto; border: 1px solid var(--bd); border-radius: 8px; }
+.nfe-tabela { width: 100%; border-collapse: collapse; font-size: 12px; }
+.nfe-tabela th, .nfe-tabela td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--bd); }
+.nfe-tabela th { position: sticky; top: 0; background: var(--s2); font-size: 10px; text-transform: uppercase; letter-spacing: .04em; color: var(--mu); }
+.nfe-opt { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: var(--tx); cursor: pointer; }
+
+/* ── BADGE DE ITENS SELECIONADOS ── */
+.toolbar-selected {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255, 106, 0, 0.12); color: var(--or);
+  border: 1px solid rgba(255, 106, 0, 0.4); border-radius: 6px;
+  padding: 4px 10px; font-size: 12px; font-weight: 600;
+}
+.toolbar-selected-clear {
+  background: none; border: none; color: var(--or); cursor: pointer;
+  font-size: 16px; line-height: 1; padding: 0 0 0 4px;
+}
+.toolbar-selected-clear:hover { color: var(--red); }
+
+/* ── "MAIS AÇÕES" (seção expansível dentro da gaveta de Ações, estilo Bling) ── */
+.drawer-more-toggle {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  background: none; border: none; color: var(--green);
+  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600;
+  padding: 12px 4px; cursor: pointer; text-align: left;
+}
+.drawer-more-icon {
+  width: 18px; height: 18px; border-radius: 4px; background: var(--green);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; line-height: 1; flex-shrink: 0;
+}
+.drawer-more-panel { display: none; padding-bottom: 6px; }
+.drawer-more-panel.open { display: block; }
+.drawer-more-group { margin-bottom: 4px; }
+.drawer-more-group-title {
+  font-size: 13px; font-weight: 700; color: var(--tx); padding: 10px 4px 2px;
+}
+.drawer-more-item {
+  display: block; width: 100%; background: none; border: none; border-bottom: 1px solid var(--bd);
+  color: var(--tx); font-family: 'Inter', sans-serif; font-size: 13px; text-align: left;
+  padding: 10px 4px; cursor: pointer; transition: background .15s;
+}
+.drawer-more-item:last-child { border-bottom: none; }
+.drawer-more-item:hover:not(:disabled) { background: var(--s2); }
+.drawer-more-item:disabled { color: #444; cursor: not-allowed; }
+
+/* ── BOTÃO DE COPIAR (código/categoria na lista de produtos) ── */
+.copy-cell { display: inline-flex; align-items: center; gap: 6px; }
+.copy-btn {
+  background: none; border: none; color: var(--mu); cursor: pointer;
+  display: inline-flex; align-items: center; padding: 2px; border-radius: 4px;
+  flex-shrink: 0; transition: color .15s, background .15s; vertical-align: middle;
+}
+.copy-btn:hover { color: var(--or); background: var(--s2); }

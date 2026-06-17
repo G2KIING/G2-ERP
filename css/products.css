@@ -1,0 +1,7 @@
+/* ═══════════════════════════════════════════════════════════
+   PRODUCTS.CSS — ajustes específicos da tela de Produtos
+   (Módulo 2) e Relatórios (Módulo 9). Layout base reaproveita
+   .card, .data-table, .btn-sm de main.css.
+   ═══════════════════════════════════════════════════════════ */
+
+.report-list { display: flex; gap: 8px; flex-wrap: wrap; }

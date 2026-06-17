@@ -1,0 +1,26 @@
+# ═══════════════════════════════════════════════════════════
+# wrangler.toml — configuração do Worker do G2-ERP.
+#
+# Já preenchido para o Worker "g2-erp" e o banco "g2erp-db"
+# (database_id 66251a83-83fd-4cd4-8d8b-6450539d3c7f).
+#
+# Deploy:
+#   cd worker
+#   npm install -g wrangler   (se ainda não tiver)
+#   wrangler login
+#   wrangler deploy
+# ═══════════════════════════════════════════════════════════
+
+name = "g2-erp"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+# Binding do banco D1 criado no dashboard (variável DB no env)
+[[d1_databases]]
+binding = "DB"
+database_name = "g2erp-db"
+database_id = "66251a83-83fd-4cd4-8d8b-6450539d3c7f"
+
+# Variável secreta CLIENT_SECRET (Mercado Livre) — já deve existir
+# no Worker atual. Se precisar recriar:
+#   wrangler secret put CLIENT_SECRET

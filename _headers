@@ -1,0 +1,22 @@
+# ═══════════════════════════════════════════════════════════
+# _headers — configurações de cache e tipos de conteúdo para o
+# Cloudflare Pages.
+#
+# Garante que arquivos .js sejam servidos como ES Modules
+# (alguns CDNs/servidores enviam application/octet-stream para
+# .js, o que quebra `<script type="module">`).
+# ═══════════════════════════════════════════════════════════
+
+/js/*
+  Content-Type: application/javascript; charset=utf-8
+  Cache-Control: no-cache
+
+/css/*
+  Content-Type: text/css; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/index.html
+  Cache-Control: no-cache
+
+/*
+  X-Content-Type-Options: nosniff

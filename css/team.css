@@ -1,0 +1,17 @@
+/* ═══════════════════════════════════════════════════════════
+   TEAM.CSS — Painel ADM (equipe e permissões).
+   O visual reaproveita .card, .data-table, .badge, .col-toggle
+   e .switch já existentes em main.css/inventory.css — aqui só
+   o agrupamento das permissões por área dentro do formulário.
+   ═══════════════════════════════════════════════════════════ */
+
+.tm-perm-group { margin-top: 8px; }
+.tm-perm-group:first-child { margin-top: 0; }
+
+.tm-perm-group-title {
+  font-size: 12px; font-weight: 700; color: var(--tx);
+  padding: 10px 4px 4px; border-top: 1px solid var(--bd); margin-top: 4px;
+}
+.tm-perm-group:first-child .tm-perm-group-title {
+  border-top: none; margin-top: 0; padding-top: 0;
+}

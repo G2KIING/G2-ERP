@@ -1,0 +1,12 @@
+[
+  {
+    "_comment": "Arquivo de exemplo — os produtos reais são salvos no IndexedDB (tabela products) pela tela Produtos ou automaticamente ao publicar um anúncio.",
+    "sku": "HAY-0001",
+    "nome": "Pastilha Freio Titan 160",
+    "marca": "HONDA",
+    "categoria": "MLB43827",
+    "precoCusto": 18.5,
+    "precoVenda": 39.9,
+    "status": "Ativo"
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "_comment": "Arquivo de exemplo — o estoque real é salvo no IndexedDB (tabela inventory), vinculado por productId.",
+    "sku": "HAY-0001",
+    "quantity": 12,
+    "minQuantity": 3
+  }
+]
